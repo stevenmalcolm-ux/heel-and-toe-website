@@ -19,3 +19,5 @@ Edit `data/slides.js`. Copy a block to add a slide, delete one to remove it, mov
 
 Note: the two child photos on the home page (hero-laugh.jpg, hero-walk.jpg) are free Unsplash stock photos (Mieke Campbell and wang binghua) used as holding images. Swap them for the charity's own photos, with consent, when you have them.
 The running and cake-stall photos are free stock photos too (Unsplash and Pexels). Replace them with the charity's own photos when you have them.
+
+This preview is set to stay out of Google (noindex and a robots.txt block). Remove both before any real launch.
