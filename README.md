@@ -13,3 +13,6 @@ Plain HTML, CSS and JavaScript. No build step, no cookies, no tracking. Works on
 - Real photos of children (with consent), the team and sessions. A large version of the logo.
 - Trustee names, and a contact form service if wanted (the form currently opens the visitor's email app).
 - Set the real web address in the social share tags and sitemap, then point heelandtoe.org.uk at the new site and redirect old addresses (see REDIRECTS.md).
+
+## The pictures at the top of the home page
+Edit `data/slides.js`. Copy a block to add a slide, delete one to remove it, move them to reorder. Slides can be a photo or a coloured message card (for example "Run for us"). Use landscape photos, and only photos you have permission to use.

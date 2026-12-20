@@ -98,3 +98,30 @@
   // safety: never leave words hidden
   setTimeout(show,9000);
 })();
+
+/* home page slides */
+(function(){
+  var car=document.getElementById('carousel'),S=window.SLIDES;
+  if(!car||!S||!S.length)return;
+  var stage=document.getElementById('slstage'),cap=document.getElementById('slcap'),dots=document.getElementById('sldots'),root=document.documentElement;
+  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
+  stage.innerHTML=S.map(function(x,i){
+    var a='<a class="sl'+(i?'':' on')+'" href="'+esc(x.link)+'"'+(x.external?' target="_blank" rel="noopener"':'')+(i?' tabindex="-1" aria-hidden="true"':'')+'>';
+    if(x.type==='card')return a+'<span class="card '+esc(x.colour||'red')+'"><b>'+esc(x.title)+'</b><em>'+esc(x.text)+'</em><span class="lab">'+esc(x.label)+' →</span></span></a>';
+    return a+'<img src="'+esc(x.image)+'" alt="'+esc(x.alt||'')+'"'+(i?' loading="lazy"':'')+'><span class="lab">'+esc(x.label)+' →</span></a>';
+  }).join('');
+  dots.innerHTML=S.map(function(x,i){return '<button type="button" aria-label="Show slide '+(i+1)+' of '+S.length+'"'+(i?'':' aria-current="true"')+'></button>'}).join('');
+  var sl=[].slice.call(stage.querySelectorAll('.sl')),bt=[].slice.call(dots.children),cur=0,timer=null,hold=false;
+  function show(n){
+    cur=(n+S.length)%S.length;
+    sl.forEach(function(e,i){var on=i===cur;e.classList.toggle('on',on);e.tabIndex=on?0:-1;on?e.removeAttribute('aria-hidden'):e.setAttribute('aria-hidden','true')});
+    bt.forEach(function(b,i){i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+    cap.textContent=S[cur].caption||'';
+  }
+  function calm(){return root.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches}
+  function tick(){if(!hold&&!calm()&&!document.hidden)show(cur+1)}
+  timer=setInterval(tick,6000);
+  bt.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});
+  car.addEventListener('mouseenter',function(){hold=true});car.addEventListener('mouseleave',function(){hold=false});
+  car.addEventListener('focusin',function(){hold=true});car.addEventListener('focusout',function(){hold=false});
+})();
