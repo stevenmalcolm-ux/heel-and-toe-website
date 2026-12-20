@@ -434,3 +434,36 @@ footer .legal small{display:block;margin:0;padding:0;border:0}
 .desk{min-height:300px}
 @media (max-width:640px){.banner .sl-stage{height:300px}.banner .sl .lab{bottom:40px}}
 .banner .sl-stage{height:clamp(280px,42vh,460px)}
+
+/* ---- HERO v4: full-screen slideshow with the words on top ---- */
+.hero.hero2{background:var(--ink);padding:0;min-height:clamp(600px,calc(100vh - 62px),880px);display:flex;align-items:center;overflow:hidden}
+.hero2 .sl-stage{position:absolute;inset:0;height:auto;aspect-ratio:auto;background:var(--ink);z-index:0}
+.hero2 .sl-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(23,32,74,.82) 0%,rgba(23,32,74,.55) 38%,rgba(23,32,74,0) 68%),linear-gradient(0deg,rgba(23,32,74,.55),rgba(23,32,74,0) 30%)}
+.hero2 .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.hero2 .sl.on{opacity:1;pointer-events:auto}
+.hero2 .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 8s ease-out}
+.hero2 .sl.on img{transform:scale(1.12)}
+.calm .hero2 .sl img,.calm .hero2 .sl.on img{transform:none;transition:none}
+.hero2 .sl.card{display:block}
+.hero2 .sl.red{background:var(--red)}.hero2 .sl.blue{background:var(--blue)}.hero2 .sl.yellow{background:var(--yellow)}.hero2 .sl.green{background:var(--green)}.hero2 .sl.pink{background:var(--pink)}
+.hero2 .sl .fp{position:absolute;width:150px;height:260px;background:rgba(255,255,255,.22);-webkit-mask:url(foot.svg) center/contain no-repeat;mask:url(foot.svg) center/contain no-repeat}
+.hero2 .sl .fp.f1{right:6%;top:8%;transform:rotate(18deg)}.hero2 .sl .fp.f2{right:22%;bottom:4%;transform:rotate(-14deg);width:110px;height:190px}.hero2 .sl .fp.f3{right:34%;top:14%;transform:rotate(30deg);width:80px;height:140px}
+.hero2 .sticker{position:absolute;z-index:5;right:max(20px,calc((100vw - 1180px)/2));bottom:70px;max-width:340px;background:var(--white);border:3px solid var(--ink);border-radius:var(--wob);padding:16px 22px 18px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-3deg);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;align-items:flex-start;transition:transform .25s}
+.hero2 .sticker:hover{transform:rotate(0) scale(1.04)}
+.hero2 .sticker i{font-style:normal;font-family:var(--hand);font-weight:700;font-size:1.6rem;line-height:1}
+.hero2 .sticker b{font-family:var(--serif);font-weight:400;font-size:2.3rem;line-height:.95}
+.hero2 .sticker em{font-style:normal;font-size:1.05rem;line-height:1.35}
+.hero2 .sticker .lab{position:static;background:var(--yellow);border:3px solid var(--ink);border-radius:var(--wob);padding:.25rem .9rem .3rem;font-family:var(--serif);font-size:1rem;box-shadow:3px 3px 0 var(--ink);margin-top:4px}
+.h2-in{position:relative;z-index:4;width:100%;max-width:1180px;margin:0 auto;padding:40px 20px 120px;pointer-events:none}
+.h2-txt{max-width:640px;pointer-events:none}
+.h2-txt a,.h2-txt .btn{pointer-events:auto}
+.hero2 .steps{font-size:clamp(3.6rem,9vw,8.4rem)}
+.hero2 .lead{color:#fff;font-weight:600;text-shadow:0 2px 12px rgba(23,32,74,.6)}
+.hero2 .stamp{position:absolute;top:28px;right:20px;bottom:auto;width:150px;z-index:6;pointer-events:auto}
+.hero2 .stamp text{fill:#fff}
+.hero2 .sl-dots{position:absolute;z-index:6;bottom:44px;left:0;right:0;justify-content:center}
+.hero2 .sl-dots button{width:16px;height:16px;border-color:#fff}
+.hero2 .sl-dots button[aria-current]{background:#fff}
+@media (max-width:760px){.hero.hero2{min-height:0;align-items:flex-start}.h2-in{padding:30px 18px 300px}.hero2 .sl-stage::after{background:linear-gradient(180deg,rgba(23,32,74,.8) 0%,rgba(23,32,74,.5) 55%,rgba(23,32,74,.1) 100%)}.hero2 .sticker{left:18px;right:auto;bottom:70px;max-width:calc(100% - 36px)}.hero2 .sticker b{font-size:1.8rem}.hero2 .stamp{width:96px;top:auto;bottom:150px;right:10px}.hero2 .steps{font-size:clamp(3.2rem,16vw,4.6rem)}.hero2 .lead{font-size:1.1rem}}
+.hero2 .sl-stage::after{background:linear-gradient(90deg,rgba(23,32,74,.66) 0%,rgba(23,32,74,.38) 34%,rgba(23,32,74,0) 58%),linear-gradient(0deg,rgba(23,32,74,.4),rgba(23,32,74,0) 24%)}
+.hero2 .sl img{filter:saturate(1.15) brightness(1.04)}

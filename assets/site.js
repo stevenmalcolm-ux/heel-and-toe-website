@@ -106,15 +106,15 @@
   var stage=document.getElementById('slstage'),cap=document.getElementById('slcap'),dots=document.getElementById('sldots'),root=document.documentElement;
   function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
   stage.innerHTML=S.map(function(x,i){
-    var a='<a class="sl'+(i?'':' on')+'" href="'+esc(x.link)+'"'+(x.external?' target="_blank" rel="noopener"':'')+(i?' tabindex="-1" aria-hidden="true"':'')+'>';
-    if(x.type==='card')return a+'<span class="card '+esc(x.colour||'red')+'"><b>'+esc(x.title)+'</b><em>'+esc(x.text)+'</em><span class="lab">'+esc(x.label)+' →</span></span></a>';
-    return a+'<img src="'+esc(x.image)+'" alt="'+esc(x.alt||'')+'"'+(i?' loading="lazy"':'')+'><span class="lab">'+esc(x.label)+' →</span></a>';
+    var st='<a class="sticker" href="'+esc(x.link)+'"'+(x.external?' target="_blank" rel="noopener"':'')+(i?' tabindex="-1"':'')+'>'+(x.type==='card'?'<b>'+esc(x.title)+'</b><em>'+esc(x.text)+'</em>':'<i>'+esc(x.caption)+'</i>')+'<span class="lab">'+esc(x.label)+' \u2192</span></a>';
+    if(x.type==='card')return '<div class="sl card '+esc(x.colour||'red')+(i?'':' on')+'"'+(i?' aria-hidden="true"':'')+'><span class="fp f1"></span><span class="fp f2"></span><span class="fp f3"></span>'+st+'</div>';
+    return '<div class="sl'+(i?'':' on')+'"'+(i?' aria-hidden="true"':'')+'><img src="'+esc(x.image)+'" alt="'+esc(x.alt||'')+'" style="object-position:'+esc(x.pos||'50% 50%')+'"'+(i?' loading="lazy"':'')+'>'+st+'</div>';
   }).join('');
   dots.innerHTML=S.map(function(x,i){return '<button type="button" aria-label="Show slide '+(i+1)+' of '+S.length+'"'+(i?'':' aria-current="true"')+'></button>'}).join('');
   var sl=[].slice.call(stage.querySelectorAll('.sl')),bt=[].slice.call(dots.children),cur=0,timer=null,hold=false;
   function show(n){
     cur=(n+S.length)%S.length;
-    sl.forEach(function(e,i){var on=i===cur;e.classList.toggle('on',on);e.tabIndex=on?0:-1;on?e.removeAttribute('aria-hidden'):e.setAttribute('aria-hidden','true')});
+    sl.forEach(function(e,i){var on=i===cur;e.classList.toggle('on',on);[].slice.call(e.querySelectorAll('a')).forEach(function(a){a.tabIndex=on?0:-1});on?e.removeAttribute('aria-hidden'):e.setAttribute('aria-hidden','true')});
     bt.forEach(function(b,i){i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
     cap.textContent=S[cur].caption||'';
   }
