@@ -467,3 +467,40 @@ footer .legal small{display:block;margin:0;padding:0;border:0}
 @media (max-width:760px){.hero.hero2{min-height:0;align-items:flex-start}.h2-in{padding:30px 18px 300px}.hero2 .sl-stage::after{background:linear-gradient(180deg,rgba(23,32,74,.8) 0%,rgba(23,32,74,.5) 55%,rgba(23,32,74,.1) 100%)}.hero2 .sticker{left:18px;right:auto;bottom:70px;max-width:calc(100% - 36px)}.hero2 .sticker b{font-size:1.8rem}.hero2 .stamp{width:96px;top:auto;bottom:150px;right:10px}.hero2 .steps{font-size:clamp(3.2rem,16vw,4.6rem)}.hero2 .lead{font-size:1.1rem}}
 .hero2 .sl-stage::after{background:linear-gradient(90deg,rgba(23,32,74,.66) 0%,rgba(23,32,74,.38) 34%,rgba(23,32,74,0) 58%),linear-gradient(0deg,rgba(23,32,74,.4),rgba(23,32,74,0) 24%)}
 .hero2 .sl img{filter:saturate(1.15) brightness(1.04)}
+
+/* ---- HERO v4b: everything fits in one screen, no scrolling needed ---- */
+.hero.hero2{height:calc(100vh - var(--hh,62px));height:calc(100svh - var(--hh,62px));min-height:480px;max-height:none;align-items:center}
+.h2-in{padding:12px 20px 64px}
+.hero2 .note-h{font-size:clamp(1rem,2.6vh,1.5rem)}
+.hero2 .steps{font-size:clamp(2.6rem,min(8.4vw,13.2vh),8.4rem);margin:4px 0 clamp(8px,2vh,22px)}
+.hero2 .lead{font-size:clamp(.95rem,2.5vh,1.3rem);margin-bottom:clamp(10px,2.4vh,24px);max-width:36ch}
+.hero2 .cta{gap:18px}
+.hero2 .btn{font-size:clamp(.95rem,2.4vh,1.15rem)}
+.hero2 .sticker{bottom:56px}
+.hero2 .sl-dots{bottom:16px}
+.hero2 .stamp{top:16px;width:clamp(96px,17vh,150px)}
+@media (max-width:760px){.hero.hero2{min-height:560px;align-items:flex-start}.h2-in{padding:16px 18px 40px}.hero2 .steps{font-size:clamp(2.8rem,min(15vw,10.5vh),4.6rem)}.hero2 .sticker{bottom:44px;left:18px;right:auto;transform:rotate(-2deg);padding:10px 14px 12px}.hero2 .sticker i{font-size:1.25rem}.hero2 .sticker b{font-size:1.5rem}.hero2 .sticker em{font-size:.9rem}.hero2 .stamp{top:auto;bottom:130px;right:8px;width:84px}.hero2 .lead{max-width:none}}
+
+/* ---- menu floats over the hero photo ---- */
+.overhero .top{position:absolute;left:0;right:0;top:0;padding:16px 0}
+.overhero .top::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(23,32,74,.62),rgba(23,32,74,0));pointer-events:none;z-index:-1}
+.overhero .brand,.overhero .brand small{color:#fff;text-shadow:0 2px 8px rgba(23,32,74,.55)}
+.overhero .brand small{color:var(--yellow)}
+.overhero .brand img{filter:drop-shadow(0 2px 6px rgba(23,32,74,.5))}
+.overhero nav>ul>li>a:not(.don){color:#fff;text-shadow:0 2px 8px rgba(23,32,74,.6);background-image:linear-gradient(var(--yellow),var(--yellow))}
+.overhero .burger{border-color:#fff;background:rgba(23,32,74,.35)}
+.overhero .burger span{background:#fff}
+.overhero .hero.hero2{height:100vh;height:100svh}
+.overhero .h2-in{padding-top:calc(var(--hh,70px) + 6px)}
+.overhero .stamp{top:calc(var(--hh,70px) + 12px)}
+.overhero nav.open{background:var(--paper)}
+.overhero nav.open a:not(.don){color:var(--ink);text-shadow:none}
+@media (max-width:760px){.overhero .hero.hero2{min-height:600px}.overhero .stamp{top:auto}
+ .ontitle .lead,.ontitle .cta{opacity:0;visibility:hidden}
+ .hero2 .sl:not(.has-title) .sticker{display:none}
+}
+.hero.hero2::after{display:none}
+.hero2 .sl-dots{bottom:46px}
+.hero2 .sticker{bottom:92px}
+.h2-in{padding-bottom:96px}
+@media (max-width:760px){.hero2 .sticker{bottom:84px}}

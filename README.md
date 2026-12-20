@@ -18,3 +18,4 @@ Plain HTML, CSS and JavaScript. No build step, no cookies, no tracking. Works on
 Edit `data/slides.js`. Copy a block to add a slide, delete one to remove it, move them to reorder. Slides can be a photo or a coloured message card (for example "Run for us"). Use landscape photos, and only photos you have permission to use.
 
 Note: the two child photos on the home page (hero-laugh.jpg, hero-walk.jpg) are free Unsplash stock photos (Mieke Campbell and wang binghua) used as holding images. Swap them for the charity's own photos, with consent, when you have them.
+The running and cake-stall photos are free stock photos too (Unsplash and Pexels). Replace them with the charity's own photos when you have them.
