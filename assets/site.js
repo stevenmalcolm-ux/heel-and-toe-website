@@ -128,3 +128,19 @@
 (function(){var h=document.querySelector('header');if(!h)return;function s(){document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}s();addEventListener('resize',s);addEventListener('load',s)})();
 
 (function(){if(!document.getElementById('carousel'))return;document.documentElement.classList.add('overhero');})();
+
+/* Visit counter (Abacus, no cookies). One count per visit, on the live site only.
+   Open any page with ?me on the end to stop your own device being counted. */
+(function () {
+  if (location.hostname !== 'stevenmalcolm-ux.github.io') return;
+  try {
+    if (/[?&]me\b/.test(location.search)) localStorage.setItem('ht-nocount', '1');
+    if (localStorage.getItem('ht-nocount') || sessionStorage.getItem('ht-counted')) return;
+    sessionStorage.setItem('ht-counted', '1');
+  } catch (e) {}
+  var day = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+  var base = 'https://abacus.jasoncameron.dev/hit/stevenmalcolm-heeltoe/';
+  ['total', 'day-' + day].forEach(function (key) {
+    fetch(base + key).catch(function () {});
+  });
+})();
